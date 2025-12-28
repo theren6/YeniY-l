@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutlu Yıllar Sevgilim!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        /* Genel Sayfa Düzeni */
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #1a1a2e, #16213e, #0f3460); /* Koyu mavi gece teması */
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden; /* Yatay kaydırmayı engelle */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* İçerik uzarsa sayfa da uzasın */
+            text-align: center;
+        }
+
+        /* Kar Taneleri Animasyonu */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.8);
+            user-select: none;
+            z-index: 1000;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg); /* Dönerek düşüş */
+            }
+        }
+
+        /* Ana İçerik Kutusu */
+        .container {
+            z-index: 2;
+            padding: 20px;
+            width: 90%;
+            max-width: 500px; /* Çok geniş ekranlarda dağılmasın */
+            margin: auto;
+        }
+
+        /* Şeffaf Cam Efektli Kutu */
+        .message-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px); /* Bulanıklık efekti */
+            -webkit-backdrop-filter: blur(12px); /* Safari desteği */
+            padding: 30px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.5s ease; /* Kutu içeriği değişirken yumuşak geçiş */
+        }
+
+        /* Başlık Stili */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 5px;
+            color: #e94560; /* Kırmızımsı pembe */
+            text-shadow: 0 0 15px rgba(233, 69, 96, 0.7);
+        }
+
+        /* Alt Başlık */
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        /* Geri Sayım Sayacı */
+        .countdown {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 15px 0;
+            letter-spacing: 1.5px;
+            background: rgba(0,0,0,0.2);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        /* Buton Stili */
+        .btn {
+            background: linear-gradient(45deg, #e94560, #ff2e63);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(233, 69, 96, 0.6);
+        }
+
+        /* Gizli Mesaj Stili */
+        #specialMessage {
+            display: none; /* Başlangıçta gizli */
+            margin-top: 25px;
+            font-style: italic;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease forwards;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            padding-top: 20px;
+        }
+
+        /* Sürpriz Resim Stili */
+        #surpriseImage {
+            display: none; /* Başlangıçta gizli */
+            width: 100%; /* Kutunun genişliğine uy */
+            max-height: 350px; /* Çok uzun resimleri sınırla */
+            object-fit: cover; /* Resmi bozmadan kutuya sığdır */
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            animation: fadeInDown 1s ease forwards;
+        }
+
+        /* Görünme Efektleri */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="message-box">
+            <h1>Mutlu Yıllar Sevgilim! ❤️</h1>
+            <p class="subtitle">2026 bizim yılımız olacak...</p>
+            
+            <div class="countdown" id="timer">Hesaplanıyor...</div>
+
+            <button class="btn" onclick="startSurprise()">Sürprizi Göster ✨</button>
+            
+            <img id="surpriseImage" src="eren.JPEG" alt="En Güzel Anımız">
+            
+            <div id="specialMessage">
+                "Seninle geçen her saniye benim için en güzel hediye. <br> 
+                Yeni yılda da ellerimiz hiç ayrılmasın. <br>
+                <strong>Seni çok seviyorum!</strong>"
+            </div>
+
+            <audio id="backgroundMusic" loop preload="auto">
+                <source src="Salo.mp3" type="audio/mpeg">
+            </audio>
+
+        </div>
+    </div>
+
+    <script>
+        // ---- Kar Yağdırma Efekti ----
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.innerHTML = '❄';
+            snowflake.classList.add('snowflake');
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = Math.random() * 3 + 3 + 's'; // Daha yavaş düşüş
+            snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+            snowflake.style.fontSize = Math.random() * 12 + 8 + 'px';
+
+            document.body.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, 6000);
+        }
+        setInterval(createSnowflake, 150); // Kar yoğunluğu
+
+        // ---- Geri Sayım Sayacı ----
+        // Tarihi buradan değiştirebilirsin (Ay/Gün/Yıl Saat:Dakika:Saniye)
+        const targetDate = new Date("Jan 1, 2026 00:00:00").getTime();
+
+        const timerInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("timer").innerHTML = 
+                `${days}g ${hours}s ${minutes}dk ${seconds}sn`;
+
+            if (distance < 0) {
+                clearInterval(timerInterval);
+                document.getElementById("timer").innerHTML = "🎉 HOŞ GELDİN 2026! 🎉";
+            }
+        }, 1000);
+
+        // ---- Sürprizi Başlatma Fonksiyonu ----
+        function startSurprise() {
+            // 1. Butonu gizle
+            const btn = document.querySelector('.btn');
+            btn.style.display = "none";
+
+            // 2. Resmi göster (Animasyonlu)
+            const img = document.getElementById("surpriseImage");
+            img.style.display = "block";
+
+            // 3. Mesajı göster (Animasyonlu - Resmin altında)
+            const msg = document.getElementById("specialMessage");
+            msg.style.display = "block";
+
+            // 4. Müziği başlat
+            const audio = document.getElementById("backgroundMusic");
+            audio.volume = 0.6; // Ses seviyesi %60
+            // Tarayıcı kısıtlamalarını aşmak için tıklama anında oynatıyoruz
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    console.log("Müzik otomatik oynatılamadı (Tarayıcı engeli).");
+                    // İstersen buraya bir hata mesajı ekleyebilirsin.
+                });
+            }
+        }
+    </script>
+</body>
+</html>
